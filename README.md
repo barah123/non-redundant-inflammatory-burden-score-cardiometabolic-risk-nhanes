@@ -4,7 +4,7 @@ Analysis code and manuscript for:
 
 **Diet, cardiometabolic risk, and blood count-based inflammatory burden beyond C-reactive protein in US adults: a survey-weighted analysis of NHANES 2015-2023**
 
-This repository is referenced in the manuscript's Data Availability statement. It contains the R analysis pipeline, the final manuscript, and the figures and supplementary tables cited in the text. It does not contain any NHANES data; all data are downloaded on demand from public sources by the scripts themselves.
+This repository is referenced in the manuscript's Data Availability statement. It contains the R analysis pipeline and the figures and supplementary tables cited in the text. It does not contain any NHANES data; all data are downloaded on demand from public sources by the scripts themselves.
 
 ## Data source
 
@@ -51,7 +51,7 @@ The phenotyping and incremental-value analysis went through two rounds of method
 
 ## Reporting
 
-The manuscript applies the Benjamini-Hochberg false discovery rate procedure within separate pre-specified test families (see Methods): the Aim 1 primary exposure tests, the Aim 1 nonlinearity/effect-modification tests, the Table 5 PC1-outcome tests, and the head-to-head comparison (Table 6), corrected separately per marker. The exploratory 2-group inflammatory split (S1 Fig, S2 Table) is reported descriptively only; no outcome models or confirmatory tests were fit to it, since it agreed poorly with k-means clustering on the same scores (adjusted Rand index 0). A completed STROBE checklist for this cross-sectional study is included (`manuscript/STROBE_checklist.md`). All survey-weighted analyses use the `survey` R package with primary sampling units and strata nested within NHANES cycle.
+The manuscript applies the Benjamini-Hochberg false discovery rate procedure within separate pre-specified test families (see Methods): the Aim 1 primary exposure tests, the Aim 1 nonlinearity/effect-modification tests, the Table 5 PC1-outcome tests, and the head-to-head comparison (Table 6), corrected separately per marker. The exploratory 2-group inflammatory split (S1 Fig, S2 Table) is reported descriptively only; no outcome models or confirmatory tests were fit to it, since it agreed poorly with k-means clustering on the same scores (adjusted Rand index 0). A completed STROBE checklist for this cross-sectional study accompanies the manuscript submission (not included in this repository). All survey-weighted analyses use the `survey` R package with primary sampling units and strata nested within NHANES cycle.
 
 ## Software
 
