@@ -1,0 +1,7 @@
+data_raw/
+data_processed/
+.venv/
+.Rhistory
+.RData
+.DS_Store
+*.log
