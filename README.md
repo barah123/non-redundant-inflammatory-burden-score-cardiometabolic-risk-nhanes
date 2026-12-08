@@ -4,6 +4,10 @@ Analysis code and manuscript for:
 
 **Diet, cardiometabolic risk, and blood count-based inflammatory burden beyond C-reactive protein in US adults: a survey-weighted analysis of NHANES 2015-2023**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24980507.svg)](https://doi.org/10.5281/zenodo.24980507)
+
+The `v1.0.0` release is archived on Zenodo at the DOI above; cite that version for reproducibility.
+
 This repository is referenced in the manuscript's Data Availability statement. It contains the R analysis pipeline and the figures and supplementary tables cited in the text. It does not contain any NHANES data; all data are downloaded on demand from public sources by the scripts themselves.
 
 ## Data source
