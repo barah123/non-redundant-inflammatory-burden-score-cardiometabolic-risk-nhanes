@@ -166,7 +166,7 @@ A weighted principal component analysis of log hsCRP and the four absolute CBC d
 
 ## Incremental value of the inflammatory burden component beyond hsCRP
 
-In fully adjusted models, the inflammatory burden component, referred to here as PC1, was associated with higher HbA1c, higher fasting glucose, lower HDL cholesterol, higher triglycerides, higher blood pressure, higher BMI, and higher waist circumference (Table 5); because the component is oriented so that higher values correspond to higher levels of all five input measures, a positive PC1 value indicates greater inflammatory burden overall. Every association was statistically significant after false discovery rate correction within this eight-test family, with q values ranging from 6.62 x 10^-3 for systolic blood pressure down to 7.90 x 10^-26 for waist circumference. For example, each one-unit increase in PC1 was associated with 1.61 kg/m^2 higher BMI (95% CI 1.49 to 1.73, q < 0.001) and 1.86 mg/dL lower HDL cholesterol (95% CI 1.57 to 2.15 lower, q < 0.001).
+In fully adjusted models, the inflammatory burden component, referred to here as PC1, was associated with higher HbA1c, higher fasting glucose, lower HDL cholesterol, higher triglycerides, higher blood pressure, higher BMI, and higher waist circumference (Table 5); because the component is oriented so that higher values correspond to higher levels of all five input measures, a positive PC1 value indicates greater inflammatory burden overall. Every association was statistically significant after false discovery rate correction within this eight-test family, with q values ranging from 4.12 x 10^-3 for systolic blood pressure down to 7.90 x 10^-26 for waist circumference. For example, each one-unit increase in PC1 was associated with 1.61 kg/m^2 higher BMI (95% CI 1.49 to 1.73, q < 0.001) and 1.86 mg/dL lower HDL cholesterol (95% CI 1.57 to 2.15 lower, q < 0.001).
 
 **Table 5. Continuous inflammatory burden component (PC1) and cardiometabolic outcomes, BMI-adjusted.**
 
@@ -176,7 +176,7 @@ In fully adjusted models, the inflammatory burden component, referred to here as
 | Fasting glucose, mg/dL | 1.65 | 1.02, 2.29 | <0.001 | <0.001 |
 | HDL, mg/dL | -1.86 | -2.15, -1.57 | <0.001 | <0.001 |
 | Triglycerides, mg/dL | 8.60 | 6.33, 10.9 | <0.001 | <0.001 |
-| Systolic BP, mmHg | 0.53 | 0.18, 0.87 | 0.004 | 0.004 |
+| Systolic BP, mmHg | 0.52 | 0.18, 0.87 | 0.004 | 0.004 |
 | Diastolic BP, mmHg | 0.51 | 0.27, 0.74 | <0.001 | <0.001 |
 | BMI, kg/m^2 | 1.61 | 1.49, 1.73 | <0.001 | <0.001 |
 | Waist, cm | 3.89 | 3.57, 4.21 | <0.001 | <0.001 |
@@ -200,7 +200,7 @@ Because PC1 is a composite score, we tested directly whether it carried informat
 | Systolic BP | <0.0001 | 0.738 | <0.0001 | 0.647 | 0.0008 | 0.030 | 0.0013 | 0.007 |
 | Diastolic BP | 0.0005 | 0.070 | 0.0002 | 0.270 | 0.0011 | 0.018 | 0.0025 | <0.001 |
 | BMI | 0.0001 | 0.239 | 0.0001 | 0.647 | 0.0086 | <0.001 | 0.0090 | <0.001 |
-| Waist | <0.0001 | 0.801 | 0.0003 | 0.270 | 0.0131 | <0.001 | 0.0119 | <0.001 |
+| Waist | <0.0001 | 0.801 | 0.0003 | 0.270 | 0.0130 | <0.001 | 0.0119 | <0.001 |
 
 DeltaR2 is the increase in weighted pseudo-R-squared from adding the named marker to a model already containing hsCRP and the full covariate set. Q values are Benjamini-Hochberg corrected separately within each marker's own set of eight outcome tests, since the four markers are four parallel comparisons against the same baseline rather than one pooled hypothesis set.
 
