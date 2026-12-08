@@ -1,8 +1,8 @@
-# Non-redundant inflammatory burden score and cardiometabolic risk in NHANES
+# Blood count-based inflammatory burden beyond C-reactive protein in NHANES
 
 Analysis code and manuscript for:
 
-**Dietary inflammatory potential and a non-redundant systemic inflammatory burden score in relation to cardiometabolic risk in US adults: a survey-weighted analysis of NHANES 2015-2023**
+**Diet, cardiometabolic risk, and blood count-based inflammatory burden beyond C-reactive protein in US adults: a survey-weighted analysis of NHANES 2015-2023**
 
 This repository is referenced in the manuscript's Data Availability statement. It contains the R analysis pipeline, the final manuscript, and the figures and supplementary tables cited in the text. It does not contain any NHANES data; all data are downloaded on demand from public sources by the scripts themselves.
 

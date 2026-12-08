@@ -1,6 +1,6 @@
-Dietary inflammatory potential and a non-redundant systemic inflammatory burden score in relation to cardiometabolic risk in US adults: a survey-weighted analysis of NHANES 2015-2023
+Diet, cardiometabolic risk, and blood count-based inflammatory burden beyond C-reactive protein in US adults: a survey-weighted analysis of NHANES 2015-2023
 
-Short title: Dietary inflammation and inflammatory burden in NHANES
+Short title: Diet, inflammatory burden, and cardiometabolic risk in NHANES
 
 P. Appiah^1^
 
