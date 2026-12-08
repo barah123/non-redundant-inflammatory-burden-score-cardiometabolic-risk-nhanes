@@ -26,11 +26,15 @@ dr$hi <- dr$fit + 1.96 * dr$se
 rng <- range(dr$DII)
 hist_dat <- pooled[pooled$DII_ALL >= rng[1] & pooled$DII_ALL <= rng[2], ]
 
+nonlin_lab <- sprintf("Nonlinearity test (4-df spline vs. linear): p = %.2f", wp4$nonlin_p)
+
 p_main <- ggplot(dr, aes(x = DII, y = fit)) +
   geom_ribbon(aes(ymin = lo, ymax = hi), fill = COL_SINGLE, alpha = 0.18) +
   geom_line(colour = COL_SINGLE, linewidth = LINE_MAIN) +
+  annotate("text", x = rng[1], y = max(dr$hi), label = nonlin_lab, hjust = 0,
+           vjust = 1, size = PT_ANNOT / .pt, family = FONT_FAMILY, colour = INK_SECONDARY) +
   scale_x_continuous(limits = rng, expand = expansion(mult = 0.01)) +
-  labs(x = NULL, y = "Predicted log(hsCRP), mg/L\n(adjusted)") +
+  labs(x = NULL, y = "Predicted ln(hsCRP), adjusted") +
   theme_pub(grid = "none") +
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
         axis.line.x = element_blank())
@@ -39,11 +43,13 @@ p_hist <- ggplot(hist_dat, aes(x = DII_ALL)) +
   geom_histogram(bins = 40, fill = COL_SINGLE, colour = SURFACE,
                   linewidth = GAP_SURFACE, alpha = 0.55) +
   scale_x_continuous(limits = rng, expand = expansion(mult = 0.01)) +
-  labs(x = "Dietary Inflammatory Index (DII) score", y = "N") +
+  labs(x = "Dietary Inflammatory Index (DII) score", y = "Participants (n)") +
   theme_pub(grid = "none") +
   theme(axis.text.y = element_text(size = PT_AXIS_TEXT - 1))
 
-p <- p_main / p_hist + patchwork::plot_layout(heights = c(3, 1))
+p <- p_main / p_hist + patchwork::plot_layout(heights = c(3, 1)) +
+  patchwork::plot_annotation(tag_levels = "A") &
+  theme(plot.tag = element_text(size = PT_PANEL_LABEL, face = "bold", family = FONT_FAMILY))
 
 save_pub(p, stem = "Figure_DII_dose_response", width_mm = MM_1COL, height_mm = 100)
 cat("Figure (DII dose-response) done.\n")

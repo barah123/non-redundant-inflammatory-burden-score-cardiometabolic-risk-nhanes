@@ -21,20 +21,29 @@ OUTCOME_LAB <- c(HbA1c = "HbA1c (%)", FastingGlu = "Fasting glucose (mg/dL)",
 OUTCOME_ORDER <- c("HbA1c", "FastingGlu", "HDL", "Triglycerides", "SBP", "DBP", "BMI", "Waist")
 d$outcome_lab <- factor(OUTCOME_LAB[d$outcome], levels = OUTCOME_LAB[OUTCOME_ORDER])
 
+# Compact value label beside each point: estimate (95% CI), q value. Matches
+# Table 5 exactly -- same rounding, same "<0.001" floor.
+fmt_q <- function(q) ifelse(q < 0.001, "q<0.001", paste0("q=", formatC(q, digits = 3, format = "f")))
+d$value_label <- sprintf("%.2f (%.2f, %.2f), %s", d$estimate, d$conf.low, d$conf.high, fmt_q(d$q))
+
 p <- ggplot(d, aes(x = estimate, y = 0)) +
   geom_vline(xintercept = 0, colour = INK_MUTED, linewidth = LINE_REF, linetype = "22") +
   geom_errorbarh(aes(xmin = conf.low, xmax = conf.high), height = 0,
                   linewidth = LINE_MAIN, colour = COL_SINGLE) +
   geom_point(size = PT_SIZE_LARGE, stroke = 0, colour = COL_SINGLE) +
+  geom_text(aes(label = value_label), y = -0.55, colour = INK_SECONDARY,
+             size = PT_ANNOT / .pt, family = FONT_FAMILY, vjust = 1) +
   facet_wrap(~outcome_lab, scales = "free_x", ncol = 2) +
+  scale_x_continuous(expand = expansion(mult = 0.18)) +
   scale_y_continuous(breaks = NULL, limits = c(-1, 1)) +
-  labs(x = "Beta per 1-unit increase in PC1 (higher inflammatory burden), 95% CI, BMI-adjusted",
+  labs(x = "Beta (95% CI) per 1-unit increase in PC1 (higher = greater inflammatory burden)",
        y = NULL) +
   theme_pub(grid = "none") +
   theme(
     panel.spacing = unit(4, "mm"),
-    strip.text = element_text(hjust = 0)
+    strip.text = element_text(hjust = 0),
+    axis.line.y = element_blank()
   )
 
-save_pub(p, stem = "Figure_Aim3_forest", width_mm = MM_2COL, height_mm = 130)
+save_pub(p, stem = "Figure_Aim3_forest", width_mm = MM_2COL, height_mm = 140)
 cat("Figure 3 (PC1, no WBC, vs cardiometabolic outcomes) done.\n")

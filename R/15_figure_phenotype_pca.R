@@ -30,10 +30,15 @@ centroids$label <- paste0(PHENO2_LABELS[as.character(centroids$phenotype_nowbc)]
 PT_CLOUD <- PT_SIZE * 0.22
 RING <- GAP_SURFACE * 2.2
 
+# Group 1 (7.8% of the sample) is visually swamped by Group 2's much denser
+# cloud at a shared low alpha; give the minority group higher opacity so it
+# reads clearly rather than disappearing into the background.
+ALPHA_BY_GROUP <- c("1" = 0.45, "2" = 0.18)
+
 p <- ggplot(pooled, aes(x = PC1, y = PC2, colour = phenotype_nowbc)) +
   geom_hline(yintercept = 0, colour = INK_GRID, linewidth = 0.25) +
   geom_vline(xintercept = 0, colour = INK_GRID, linewidth = 0.25) +
-  geom_point(size = PT_CLOUD, alpha = 0.18, stroke = 0) +
+  geom_point(aes(alpha = phenotype_nowbc), size = PT_CLOUD, stroke = 0) +
   geom_point(data = centroids, aes(fill = phenotype_nowbc), size = PT_SIZE_LARGE * 1.6,
              shape = 21, colour = SURFACE, stroke = RING) +
   ggrepel::geom_text_repel(
@@ -45,8 +50,9 @@ p <- ggplot(pooled, aes(x = PC1, y = PC2, colour = phenotype_nowbc)) +
   ) +
   scale_colour_manual(values = PHENO2_COL, guide = "none") +
   scale_fill_manual(values = PHENO2_COL, guide = "none") +
-  labs(x = "PC1 (dominant inflammatory-burden axis: hsCRP, neutrophils, lymphocytes, monocytes, platelets)",
-       y = "PC2 (weak secondary axis;\nsee Discussion)") +
+  scale_alpha_manual(values = ALPHA_BY_GROUP, guide = "none") +
+  labs(x = "PC1, 41.9% variance (higher = greater inflammatory burden: hsCRP, neutrophils, lymphocytes, monocytes, platelets)",
+       y = "PC2, 18.9% variance (secondary axis)") +
   coord_cartesian(xlim = quantile(pooled$PC1, c(.001, .999)),
                    ylim = quantile(pooled$PC2, c(.001, .999))) +
   theme_pub(grid = "none")

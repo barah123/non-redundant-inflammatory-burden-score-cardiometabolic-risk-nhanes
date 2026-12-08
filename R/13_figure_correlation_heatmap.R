@@ -22,20 +22,36 @@ LAB <- c(log_hscrp = "log(hsCRP)", log_neut = "log(Neut)",
          log_lymph = "log(Lymph)", log_mono = "log(Mono)", log_plt = "log(Plt)")
 ord <- c("log_hscrp", "log_neut", "log_lymph", "log_mono", "log_plt")
 
-d <- as.data.frame(as.table(cormat[ord, ord]))
+m <- cormat[ord, ord]
+d <- as.data.frame(as.table(m))
 names(d) <- c("row", "col", "r")
-d$row <- factor(LAB[as.character(d$row)], levels = LAB[ord])
-d$col <- factor(LAB[as.character(d$col)], levels = rev(LAB[ord]))
-d$txt_col <- ifelse(abs(d$r) > 0.55, SURFACE, INK_PRIMARY)
 
-p <- ggplot(d, aes(x = row, y = col, fill = r)) +
+# Every value here is positive (0.11-0.53); a -1/+1 diverging scale would
+# waste its negative half and visually imply a sign range that never occurs.
+# Keep only the strictly lower triangle: the matrix is symmetric, so the
+# upper triangle is a redundant mirror, and the diagonal is always 1.00 and
+# carries no information once the row/column labels already identify each
+# variable.
+row_idx <- match(as.character(d$row), ord)
+col_idx <- match(as.character(d$col), ord)
+d <- d[row_idx > col_idx, ]
+# Rows never include the first variable (hsCRP has nothing above it to pair
+# with as a row); columns never include the last variable (Plt has nothing
+# below it to pair with as a column). Building each factor's levels from
+# exactly the subset that occurs, in the right order, avoids both an empty
+# axis category and the named-vector-as-limits bug that previously made
+# ggplot fall back to the raw, un-formatted variable names.
+d$row <- factor(LAB[as.character(d$row)], levels = rev(unname(LAB[ord[-1]])))
+d$col <- factor(LAB[as.character(d$col)], levels = unname(LAB[ord[-length(ord)]]))
+d$txt_col <- ifelse(d$r > 0.4, SURFACE, INK_PRIMARY)
+
+p <- ggplot(d, aes(x = col, y = row, fill = r)) +
   geom_tile(colour = SURFACE, linewidth = GAP_SURFACE) +
   geom_text(aes(label = sprintf("%.2f", r), colour = txt_col),
             size = PT_ANNOT / .pt, family = FONT_FAMILY) +
   scale_colour_identity() +
-  scale_fill_gradient2(low = DIV_LOW, mid = DIV_MID, high = DIV_HIGH,
-                        midpoint = 0, limits = c(-1, 1),
-                        name = "Survey-weighted\nPearson r\n(log scale)") +
+  scale_fill_gradient(low = SEQ_LOW, high = SEQ_HIGH, limits = c(0, 1),
+                       name = "Survey-weighted\nPearson r\n(log-transformed)") +
   coord_fixed() +
   labs(x = NULL, y = NULL) +
   theme_pub(grid = "none") +

@@ -72,13 +72,16 @@ PHENO_LABELS <- c(
 )
 
 # Secondary, exploratory 2-group split (25_revision_pca_no_wbc.R), fit on the
-# no-WBC PCA (hsCRP + 4 differential counts). Group 2 = larger, lower-burden
-# (reference); Group 1 = smaller, higher-burden. Reuses two already-validated
-# hues from the 4-way palette above rather than inventing new ones.
+# no-WBC PCA (hsCRP + 4 differential counts). The two groups separate on PC2
+# (the weak secondary axis), NOT on PC1 (the inflammatory-burden axis), so the
+# labels below deliberately do NOT say "higher/lower burden" -- that claim
+# belongs to PC1 and would misrepresent what this split actually captures.
+# Group 2 = larger (reference); Group 1 = smaller. Reuses two already-
+# validated hues from the 4-way palette above rather than inventing new ones.
 PHENO2_COL <- c("1" = "#D55E00", "2" = "#0072B2")
 PHENO2_LABELS <- c(
-  "1" = "Group 1: higher burden (7.8%)",
-  "2" = "Group 2: lower burden (92.2%, reference)"
+  "1" = "Group 1, exploratory (7.8%)",
+  "2" = "Group 2, exploratory (92.2%, reference)"
 )
 
 # Diverging, for signed magnitude (correlation matrices). Two hues, neutral
