@@ -71,14 +71,14 @@ PHENO_LABELS <- c(
   "4" = "Phenotype 4: CRP+WBC-elevated (18.6%)"
 )
 
-# Corrected, secondary exploratory 2-group split (19b_export_phenotype_scores.R),
-# fit on the raw-count PCA. Group 2 = larger, lower-burden (reference);
-# Group 1 = smaller, higher-burden. Reuses two already-validated hues from the
-# 4-way palette above rather than inventing new ones.
+# Secondary, exploratory 2-group split (25_revision_pca_no_wbc.R), fit on the
+# no-WBC PCA (hsCRP + 4 differential counts). Group 2 = larger, lower-burden
+# (reference); Group 1 = smaller, higher-burden. Reuses two already-validated
+# hues from the 4-way palette above rather than inventing new ones.
 PHENO2_COL <- c("1" = "#D55E00", "2" = "#0072B2")
 PHENO2_LABELS <- c(
-  "1" = "Group 1: higher burden (6.3%)",
-  "2" = "Group 2: lower burden (93.7%, reference)"
+  "1" = "Group 1: higher burden (7.8%)",
+  "2" = "Group 2: lower burden (92.2%, reference)"
 )
 
 # Diverging, for signed magnitude (correlation matrices). Two hues, neutral
