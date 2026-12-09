@@ -22,9 +22,14 @@ OUTCOME_ORDER <- c("HbA1c", "FastingGlu", "HDL", "Triglycerides", "SBP", "DBP", 
 d$outcome_lab <- factor(OUTCOME_LAB[d$outcome], levels = OUTCOME_LAB[OUTCOME_ORDER])
 
 # Compact value label beside each point: estimate (95% CI), q value. Matches
-# Table 5 exactly -- same rounding, same "<0.001" floor.
+# Table 5 exactly -- same rounding, same "<0.001" floor. HbA1c needs 3 decimal
+# places (its values are an order of magnitude smaller than the other seven
+# outcomes); 2 decimals there collapses 0.078/0.060/0.096 into 0.08/0.06/0.10,
+# losing the precision Table 5 reports.
 fmt_q <- function(q) ifelse(q < 0.001, "q<0.001", paste0("q=", formatC(q, digits = 3, format = "f")))
-d$value_label <- sprintf("%.2f (%.2f, %.2f), %s", d$estimate, d$conf.low, d$conf.high, fmt_q(d$q))
+dp <- ifelse(d$outcome == "HbA1c", 3, 2)
+d$value_label <- sprintf(paste0("%.", dp, "f (%.", dp, "f, %.", dp, "f), %s"),
+                          d$estimate, d$conf.low, d$conf.high, fmt_q(d$q))
 
 p <- ggplot(d, aes(x = estimate, y = 0)) +
   geom_vline(xintercept = 0, colour = INK_MUTED, linewidth = LINE_REF, linetype = "22") +
@@ -34,7 +39,7 @@ p <- ggplot(d, aes(x = estimate, y = 0)) +
   geom_text(aes(label = value_label), y = -0.55, colour = INK_SECONDARY,
              size = PT_ANNOT / .pt, family = FONT_FAMILY, vjust = 1) +
   facet_wrap(~outcome_lab, scales = "free_x", ncol = 2) +
-  scale_x_continuous(expand = expansion(mult = 0.18)) +
+  scale_x_continuous(expand = expansion(mult = 0.26, add = 0.15)) +
   scale_y_continuous(breaks = NULL, limits = c(-1, 1)) +
   labs(x = "Beta (95% CI) per 1-unit increase in PC1 (higher = greater inflammatory burden)",
        y = NULL) +
@@ -42,7 +47,8 @@ p <- ggplot(d, aes(x = estimate, y = 0)) +
   theme(
     panel.spacing = unit(4, "mm"),
     strip.text = element_text(hjust = 0),
-    axis.line.y = element_blank()
+    axis.line.y = element_blank(),
+    axis.title.x = element_text(margin = margin(t = 6))
   )
 
 save_pub(p, stem = "Figure_Aim3_forest", width_mm = MM_2COL, height_mm = 140)

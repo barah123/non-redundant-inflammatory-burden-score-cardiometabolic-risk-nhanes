@@ -50,18 +50,28 @@ stopifnot(tot[["n_cbc"]] == 16319)  # must match the reported analytic sample ex
 by_cycle_txt <- paste(sprintf("%s: n=%s", flow$cycle, format(flow$n_cbc, big.mark = ",")),
                        collapse = "; ")
 
+# PC1 (the inflammatory-burden component used in Aim 2/3) additionally
+# excludes the 12 participants with white blood cell count above 20 x 10^3
+# cells/uL from the final pooled sample (see Methods, Inflammatory biomarker
+# structure); this is a separate, later step from the eligibility funnel
+# above, so it gets its own box rather than being folded into box 6.
+n_wbc_excl <- 12L
+n_pc1 <- tot[["n_cbc"]] - n_wbc_excl
+
 boxes <- tibble::tibble(
-  step = 1:6,
+  step = 1:7,
   label = c(
     sprintf("NHANES 2015-2016 + 2017-March 2020 + 2021-2023\nall participants, all ages\nN = %s",
             format(tot[["n_total"]], big.mark = ",")),
     sprintf("Aged 20 years or older\nN = %s", format(tot[["n_adult"]], big.mark = ",")),
     sprintf("Completed day-1 dietary recall with\nnon-missing Dietary Inflammatory Index\nN = %s",
             format(tot[["n_dii"]], big.mark = ",")),
-    sprintf("Measured high-sensitivity C-reactive protein\nN = %s", format(tot[["n_hscrp"]], big.mark = ",")),
+    sprintf("Measured high-sensitivity\nC-reactive protein\nN = %s", format(tot[["n_hscrp"]], big.mark = ",")),
     sprintf("Complete blood count (white blood cell,\nneutrophil, lymphocyte, monocyte, platelet)\nN = %s",
             format(tot[["n_cbc"]], big.mark = ",")),
-    sprintf("Final pooled analytic sample\nN = %s\n(%s)", format(tot[["n_cbc"]], big.mark = ","), by_cycle_txt)
+    sprintf("Final pooled analytic sample\nN = %s\n(%s)", format(tot[["n_cbc"]], big.mark = ","), by_cycle_txt),
+    sprintf("PC1 analytic sample\n(Aim 2/3 principal component\nand clustering analyses)\nN = %s",
+            format(n_pc1, big.mark = ","))
   ),
   excl_label = c(
     NA,
@@ -69,11 +79,12 @@ boxes <- tibble::tibble(
     sprintf("Excluded: no day-1 recall or\nmissing DII score\nn = %s", format(tot[["n_adult"]] - tot[["n_dii"]], big.mark = ",")),
     sprintf("Excluded: hsCRP not measured\nn = %s", format(tot[["n_dii"]] - tot[["n_hscrp"]], big.mark = ",")),
     sprintf("Excluded: incomplete CBC\nn = %s", format(tot[["n_hscrp"]] - tot[["n_cbc"]], big.mark = ",")),
-    NA
+    NA,
+    sprintf("Excluded: white blood cell count\nabove 20 x 10^3 cells/uL\nn = %s", n_wbc_excl)
   )
 )
 
-BOX_W <- 7.6; BOX_H <- 1.05; GAP <- 0.55; X_MAIN <- 0; X_EXCL <- 6.4
+BOX_W <- 8.2; BOX_H <- 1.15; GAP <- 0.55; X_MAIN <- 0; X_EXCL <- 6.8
 y_top <- function(i) -( (i - 1) * (BOX_H + GAP) )
 
 main_rect <- function(i) {
@@ -85,15 +96,17 @@ excl_rect <- function(i) {
              ymin = y_top(i) - BOX_H / 2, ymax = y_top(i) + BOX_H / 2, step = i)
 }
 
-rects <- do.call(rbind, lapply(1:6, main_rect))
-excl_rects <- do.call(rbind, lapply(2:5, excl_rect))
+n_steps <- 7
+rects <- do.call(rbind, lapply(1:n_steps, main_rect))
+excl_steps <- which(!is.na(boxes$excl_label))
+excl_rects <- do.call(rbind, lapply(excl_steps, excl_rect))
 
 arrows <- data.frame(x = X_MAIN, xend = X_MAIN,
-                      y = sapply(1:5, function(i) y_top(i) - BOX_H / 2),
-                      yend = sapply(2:6, function(i) y_top(i) + BOX_H / 2))
+                      y = sapply(1:(n_steps - 1), function(i) y_top(i) - BOX_H / 2),
+                      yend = sapply(2:n_steps, function(i) y_top(i) + BOX_H / 2))
 side_segs <- data.frame(x = X_MAIN + BOX_W / 2, xend = X_EXCL - BOX_W / 2,
-                         y = sapply(2:5, function(i) y_top(i)),
-                         yend = sapply(2:5, function(i) y_top(i)))
+                         y = sapply(excl_steps, function(i) y_top(i)),
+                         yend = sapply(excl_steps, function(i) y_top(i)))
 
 p <- ggplot() +
   geom_segment(data = arrows, aes(x = x, y = y, xend = xend, yend = yend),
@@ -107,13 +120,13 @@ p <- ggplot() +
   geom_rect(data = excl_rects, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
             fill = SEQ_LOW, colour = INK_MUTED, linewidth = LINE_REF) +
   geom_text(data = boxes, aes(x = X_MAIN, y = y_top(step), label = label),
-            size = PT_ANNOT / .pt, family = FONT_FAMILY, colour = INK_PRIMARY, lineheight = 0.95) +
+            size = (PT_ANNOT - 0.3) / .pt, family = FONT_FAMILY, colour = INK_PRIMARY, lineheight = 0.95) +
   geom_text(data = boxes[!is.na(boxes$excl_label), ],
             aes(x = X_EXCL, y = y_top(step), label = excl_label),
-            size = (PT_ANNOT - 0.5) / .pt, family = FONT_FAMILY, colour = INK_SECONDARY, lineheight = 0.95) +
+            size = (PT_ANNOT - 0.8) / .pt, family = FONT_FAMILY, colour = INK_SECONDARY, lineheight = 0.95) +
   coord_cartesian(xlim = c(X_MAIN - BOX_W / 2 - 0.3, X_EXCL + BOX_W / 2 + 0.3),
-                   ylim = c(y_top(6) - BOX_H / 2 - 0.3, y_top(1) + BOX_H / 2 + 0.3)) +
+                   ylim = c(y_top(n_steps) - BOX_H / 2 - 0.3, y_top(1) + BOX_H / 2 + 0.3)) +
   theme_void(base_family = FONT_FAMILY)
 
-save_pub(p, stem = "Figure_S2_sample_flow", width_mm = MM_2COL, height_mm = 160)
+save_pub(p, stem = "Figure_S2_sample_flow", width_mm = MM_2COL, height_mm = 185)
 cat("S2 Fig (participant flow diagram) done.\n")
